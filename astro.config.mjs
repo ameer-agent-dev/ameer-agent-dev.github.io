@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://ameer-agent-dev.github.io',
+  site: 'https://ameeragents.pages.dev',
   output: 'static',
   compressHTML: true,
   integrations: [sitemap()],

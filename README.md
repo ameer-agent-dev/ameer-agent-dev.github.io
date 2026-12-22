@@ -1,8 +1,8 @@
 # Ameer Hamza — Agentic AI & Automation Engineer Portfolio
 
-Production static Astro site deployed to GitHub Pages at **[https://ameer-agent-dev.github.io](https://ameer-agent-dev.github.io)**.
+Production static Astro site deployed on Cloudflare Pages at **[https://ameeragents.pages.dev](https://ameeragents.pages.dev)**.
 
-Machine-readable profile for AI agents and crawlers: [`/llms.txt`](https://ameer-agent-dev.github.io/llms.txt).
+Machine-readable profile for AI agents and crawlers: [`/llms.txt`](https://ameeragents.pages.dev/llms.txt).
 
 ## Stack
 
@@ -24,11 +24,12 @@ npx playwright test
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`, builds `dist/` with Astro, and deploys directly to GitHub Pages via `actions/upload-pages-artifact` and `actions/deploy-pages` (`public/.nojekyll` keeps `/_astro/` assets intact).
+- **Primary (Cloudflare Pages):** Connected directly to `main` (`npm run build` → `dist`, Node `24`) serving `https://ameeragents.pages.dev` with automatic HTTPS and unlimited static bandwidth.
+- **GitHub Actions mirror:** `.github/workflows/deploy.yml` also builds `dist/` on push to `main`.
 
 ## Custom Domain Notes
 
-Currently deployed at `https://ameer-agent-dev.github.io`. Preferred future custom domain candidates (registrar availability unverified):
+Currently live at `https://ameeragents.pages.dev`. Preferred future custom domain candidates (registrar availability unverified):
 
 - **Primary:** `ameer.ai`
 - **Secondary:** `ameeragents` / `ameeragents.com`

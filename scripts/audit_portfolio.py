@@ -92,12 +92,12 @@ EXACT_ALLOWED_URLS = {
     "/favicon.svg",
     "/sitemap-index.xml",
     "/og-card.png",
-    "https://ameer-agent-dev.github.io",
-    "https://ameer-agent-dev.github.io/",
-    "https://ameer-agent-dev.github.io/og-card.png",
-    "https://ameer-agent-dev.github.io/llms.txt",
-    "https://ameer-agent-dev.github.io/#person",
-    "https://ameer-agent-dev.github.io/#website",
+    "https://ameeragents.pages.dev",
+    "https://ameeragents.pages.dev/",
+    "https://ameeragents.pages.dev/og-card.png",
+    "https://ameeragents.pages.dev/llms.txt",
+    "https://ameeragents.pages.dev/#person",
+    "https://ameeragents.pages.dev/#website",
     "https://schema.org",
     "mailto:freelancers.hamza@gmail.com",
     "https://wa.me/923032205242",
@@ -228,6 +228,14 @@ def audit_production_assets(dist_dir: Path) -> list[str]:
         im = Image.open(og_path)
         if im.size != (1200, 630):
             errors.append(f"dist/og-card.png dimensions {im.size}, expected (1200, 630)")
+
+    llms_path = dist_dir / "llms.txt"
+    if llms_path.exists():
+        llms_txt = llms_path.read_text(encoding="utf-8")
+        if "https://ameeragents.pages.dev" not in llms_txt:
+            errors.append("dist/llms.txt missing https://ameeragents.pages.dev")
+        if "ameer-agent-dev.github.io" in llms_txt:
+            errors.append("dist/llms.txt contains stale ameer-agent-dev.github.io URL")
 
     return errors
 

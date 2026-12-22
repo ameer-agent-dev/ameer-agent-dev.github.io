@@ -17,6 +17,11 @@ test.describe('Ameer Hamza Production Astro Portfolio E2E', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
+    // Canonical + OpenGraph URLs point cleanly to ameeragents.pages.dev
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://ameeragents.pages.dev/');
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://ameeragents.pages.dev/');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://ameeragents.pages.dev/og-card.png');
+
     // Locked hero copy
     await expect(page.locator('h1')).toHaveText('I build AI agents and automations your team can actually trust.');
     await expect(page.locator('.hero-sub')).toHaveText(
@@ -242,6 +247,8 @@ test.describe('Ameer Hamza Production Astro Portfolio E2E', () => {
     expect(llms.headers()['content-type']).toContain('text/plain');
     const llmsText = await llms.text();
     expect(llmsText).toContain('Ameer Hamza (ameer-agent-dev)');
+    expect(llmsText).toContain('https://ameeragents.pages.dev');
+    expect(llmsText).not.toContain('ameer-agent-dev.github.io');
     expect(llmsText).toContain('https://github.com/ameer-agent-dev/klem');
     expect(llmsText).not.toContain('25936');
 
@@ -252,7 +259,9 @@ test.describe('Ameer Hamza Production Astro Portfolio E2E', () => {
 
     const robots = await request.get('/robots.txt');
     expect(robots.status()).toBe(200);
-    expect(await robots.text()).toContain('sitemap-index.xml');
+    const robotsText = await robots.text();
+    expect(robotsText).toContain('https://ameeragents.pages.dev/sitemap-index.xml');
+    expect(robotsText).not.toContain('ameer-agent-dev.github.io');
 
     const sitemap = await request.get('/sitemap-index.xml');
     expect(sitemap.status()).toBe(200);
