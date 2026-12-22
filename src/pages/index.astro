@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RoamingAgents from '../components/RoamingAgents.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import AboutAndProofs from '../components/AboutAndProofs.astro';
+import ContactFooter from '../components/ContactFooter.astro';
+import CaseStudyDrawer from '../components/CaseStudyDrawer.astro';
+---
+<BaseLayout>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <RoamingAgents />
+
+  <div class="site-shell">
+    <SiteHeader />
+    <main id="top">
+      <Hero />
+      <ProjectGrid />
+      <AboutAndProofs />
+    </main>
+    <ContactFooter />
+  </div>
+
+  <CaseStudyDrawer />
+
+  <script src="../scripts/portfolio.ts"></script>
+</BaseLayout>

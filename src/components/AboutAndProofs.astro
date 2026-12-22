@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+
+const proofs = (await getCollection('proofs')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="band" id="about" data-scene-trigger="about">
+  <div class="wrap">
+    <p class="section-label reveal">About me</p>
+    <div class="about-grid reveal">
+      <div>
+        <p class="about-lead">Plain code where logic should stay predictable, AI only where judgment helps.</p>
+        <p class="about-note">Karachi, Pakistan — Remote worldwide</p>
+      </div>
+      <div class="about-body">
+        <p>I work with founders, operations leads, and remote engineering teams who are tired of brittle zaps and half-tested demos. Whether it is catching dropped webhooks, locking down MCP tool schemas, or reconciling vendor invoices, I build systems your team can read, debug, and own after handoff.</p>
+        <p>My habit is simple: keep state and math in PostgreSQL or SQLite, wrap every AI step inside clear guardrails, and test the ugly failure paths before calling a project done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="proofs" data-scene-trigger="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="section-label">Selected proofs</p>
+        <h2>Public code and creator listings</h2>
+      </div>
+    </div>
+
+    <div class="proof-grid reveal">
+      {proofs.map(({ data }) => (
+        <div class="proof-item">
+          <div class="proof-metric">{data.metric}</div>
+          <a class="proof-title" href={data.url} target="_blank" rel="noopener noreferrer" data-cursor="Open">{data.title}</a>
+          <p class="proof-detail">{data.detail}</p>
+          {data.templateLinks && data.templateLinks.length > 0 && (
+            <div class="template-links">
+              {data.templateLinks.map((tpl) => (
+                <a href={tpl.url} target="_blank" rel="noopener noreferrer">{tpl.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

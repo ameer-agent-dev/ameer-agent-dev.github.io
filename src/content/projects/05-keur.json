@@ -1,0 +1,45 @@
+{
+  "order": 5,
+  "projectId": "keur",
+  "slug": "keur",
+  "num": "05",
+  "bentoSpan": "bento-4",
+  "badge": "25/25 CI Green",
+  "title": "keur — Offline n8n & Docker Pre-Flight Auditor",
+  "category": "OSS Tools",
+  "summary": "Audits self-hosted n8n exports and Docker configs completely offline and issues tamper-evident Ed25519 signed receipts.",
+  "problem": "Teams deploy self-hosted n8n stacks with exposed ports, weak file permissions, or hardcoded secrets and have no verifiable proof that pre-flight checks ran.",
+  "proof": [
+    "100% offline pre-flight auditor for self-hosted n8n workflow exports and Docker configurations",
+    "Generates signed Ed25519 audit receipts with POSIX 0600 key permission verification",
+    "Apache-2.0 TypeScript OSS package with 25/25 green tests on Node 20 and Node 22 GitHub Actions CI"
+  ],
+  "stack": [
+    "TypeScript",
+    "Ed25519 Receipts",
+    "Docker + n8n",
+    "Node 20/22 CI"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/keur",
+  "templateUrl": "",
+  "templateLabel": "",
+  "screenshot": "../../assets/screenshots/05-keur.png",
+  "screenshotAlt": "keur repository banner showing Offline n8n and Docker Pre-Flight Auditor",
+  "steps": [
+    {
+      "code": "01",
+      "node": "Offline Scan",
+      "detail": "Inspects n8n workflow JSON exports and Docker configs locally with zero outbound network calls."
+    },
+    {
+      "code": "02",
+      "node": "POSIX 0600",
+      "detail": "Verifies strict POSIX 0600 permissions on signing keys and flags misconfigured runtime settings."
+    },
+    {
+      "code": "03",
+      "node": "Sign Receipt",
+      "detail": "Emits a cryptographically signed Ed25519 receipt proving exactly what passed before deployment."
+    }
+  ]
+}

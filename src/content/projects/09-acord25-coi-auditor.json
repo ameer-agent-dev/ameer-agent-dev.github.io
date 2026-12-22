@@ -1,0 +1,45 @@
+{
+  "order": 9,
+  "projectId": "acord25-coi-auditor",
+  "slug": "acord25-coi-auditor",
+  "num": "09",
+  "bentoSpan": "bento-7",
+  "badge": "Governed Skill",
+  "title": "ACORD 25 COI Auditor",
+  "category": "Agent Skills",
+  "summary": "Checks ACORD 25 insurance certificates for expired policies, low coverage limits, and missing compliance fields before vendors onboard.",
+  "problem": "Reviewing vendor insurance PDFs by eye lets expired policies and missing endorsements slip into active contracts.",
+  "proof": [
+    "Governed Open Agent Skill built specifically around ACORD 25 certificate structures",
+    "Explicit checkpoints for policy dates, coverage limits, and compliance exceptions",
+    "Published as an open-source MIT repository under ameer-agent-dev"
+  ],
+  "stack": [
+    "Open Agent Skills",
+    "ACORD 25",
+    "Compliance Audit",
+    "MIT"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/acord25-coi-auditor",
+  "templateUrl": "",
+  "templateLabel": "",
+  "screenshot": "../../assets/screenshots/09-acord25-coi-auditor.png",
+  "screenshotAlt": "GitHub repository page for ACORD 25 COI Auditor skill",
+  "steps": [
+    {
+      "code": "01",
+      "node": "Parse COI",
+      "detail": "Maps ACORD 25 certificate fields including insurer, policy dates, limits, and holder info."
+    },
+    {
+      "code": "02",
+      "node": "Rule Check",
+      "detail": "Compares extracted coverage against governed thresholds and flags expired or missing items."
+    },
+    {
+      "code": "03",
+      "node": "Audit Report",
+      "detail": "Outputs a clear pass/fail compliance summary with exact follow-up items for the vendor."
+    }
+  ]
+}

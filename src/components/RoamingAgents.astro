@@ -1,0 +1,193 @@
+---
+---
+<!-- Full-Viewport 5-Agent Roaming Stop-Motion Cast (z-index: 0, uniform 72x72) -->
+<div class="roaming-stage" id="roamingStage" data-scene="hero" aria-hidden="true">
+  <!-- 1. Webhook Mailman: Circle body (#E07A5F coral), cap, JSON envelope + 200 packet -->
+  <div class="roam-actor actor-mailman" data-agent="mailman" data-label="WHOA!" data-p="-1.04,-0.34,-16,?,0.08,0.18">
+    <span class="comic-pop" aria-hidden="true"></span>
+    <div class="actor-body">
+      <svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="gMailman" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#F29F86"/>
+            <stop offset="65%" stop-color="var(--agent-mailman)"/>
+            <stop offset="100%" stop-color="var(--agent-mailman-lo)"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="38" cy="77" rx="17" ry="3.6" fill="var(--ink)" opacity="0.22"/>
+        <rect class="leg-l" x="26" y="58" width="7" height="14" rx="3.5" fill="var(--agent-mailman-lo)"/>
+        <rect class="leg-r" x="43" y="58" width="7" height="14" rx="3.5" fill="var(--agent-mailman-lo)"/>
+        <circle cx="38" cy="40" r="21" fill="url(#gMailman)"/>
+        <path d="M 22 25 C 28 15 48 15 54 25 L 62 22 L 51 28 Z" fill="var(--agent-mailman-lo)"/>
+        <g class="face-normal">
+          <path d="M 28 37 Q 31.5 32 35 37" stroke="#182328" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 41 37 Q 44.5 32 48 37" stroke="#182328" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 33 45 Q 38 49.5 43 45" stroke="#182328" stroke-width="2.3" stroke-linecap="round"/>
+        </g>
+        <g class="face-react">
+          <circle cx="31.5" cy="36" r="3.4" fill="#182328"/>
+          <circle cx="44.5" cy="36" r="3.4" fill="#182328"/>
+          <circle cx="38" cy="47" r="4.2" fill="#182328"/>
+        </g>
+        <g class="packet-toss">
+          <rect x="54" y="34" width="23" height="16" rx="4" fill="#F8E7D8" stroke="var(--agent-mailman)" stroke-width="2"/>
+          <text x="58.5" y="45.5" fill="#182328" font-family="monospace" font-size="9.5" font-weight="700">{}</text>
+          <rect x="61" y="16" width="20" height="12" rx="6" fill="#5CA88A"/>
+          <text x="64" y="24.5" fill="#10191D" font-family="monospace" font-size="7.2" font-weight="700">200</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 2. Shield Guard: Hexagon body (#4EA3B0 slate-teal), glowing shield deflecting ! sparks -->
+  <div class="roam-actor actor-guard" data-agent="guard" data-label="HEY!" data-p="1.02,-0.28,16,!,0.86,0.22">
+    <span class="comic-pop" aria-hidden="true"></span>
+    <div class="actor-body">
+      <svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="gGuard" cx="35%" cy="25%" r="72%">
+            <stop offset="0%" stop-color="#87D0DB"/>
+            <stop offset="65%" stop-color="var(--agent-guard)"/>
+            <stop offset="100%" stop-color="var(--agent-guard-lo)"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="36" cy="77" rx="18" ry="3.6" fill="var(--ink)" opacity="0.22"/>
+        <rect class="leg-l" x="25" y="59" width="7" height="14" rx="3.5" fill="var(--agent-guard-lo)"/>
+        <rect class="leg-r" x="40" y="59" width="7" height="14" rx="3.5" fill="var(--agent-guard-lo)"/>
+        <polygon points="36,13 55,24 55,50 36,61 17,50 17,24" fill="url(#gGuard)"/>
+        <rect x="23" y="29" width="26" height="12" rx="6" fill="#10191D"/>
+        <g class="face-normal">
+          <circle cx="30.5" cy="35" r="2.4" fill="#87D0DB"/>
+          <circle cx="41.5" cy="35" r="2.4" fill="#87D0DB"/>
+        </g>
+        <g class="face-react">
+          <path d="M 26 32 L 33.5 35.5" stroke="#E07A5F" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 46 32 L 38.5 35.5" stroke="#E07A5F" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="31" y1="38.5" x2="41" y2="38.5" stroke="#E07A5F" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g class="shield-flash">
+          <path d="M 61 25 L 75 30 L 75 45 C 75 52 68 57 61 60 C 54 57 54 52 54 45 L 54 30 Z" fill="#87D0DB" stroke="var(--agent-guard-lo)" stroke-width="2"/>
+          <path d="M 61 32 L 61 52 M 57 42 L 65 42" stroke="var(--agent-guard-lo)" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g class="zap-bolt">
+          <circle cx="77" cy="18" r="7" fill="#E07A5F"/>
+          <text x="74.8" y="21.5" fill="#10191D" font-family="monospace" font-size="10" font-weight="700">!</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 3. Schema Inspector: Tall Capsule body (#D9A441 amber-gold), magnifying glass + check stamp -->
+  <div class="roam-actor actor-inspector" data-agent="inspector" data-label="BUSY!" data-p="-0.96,0.24,-14,?,0.12,0.78">
+    <span class="comic-pop" aria-hidden="true"></span>
+    <div class="actor-body">
+      <svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="gInspector" cx="35%" cy="24%" r="72%">
+            <stop offset="0%" stop-color="#F2CE7A"/>
+            <stop offset="65%" stop-color="var(--agent-inspector)"/>
+            <stop offset="100%" stop-color="var(--agent-inspector-lo)"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="34" cy="77" rx="16" ry="3.6" fill="var(--ink)" opacity="0.22"/>
+        <rect class="leg-l" x="24" y="60" width="7" height="13" rx="3.5" fill="var(--agent-inspector-lo)"/>
+        <rect class="leg-r" x="37" y="60" width="7" height="13" rx="3.5" fill="var(--agent-inspector-lo)"/>
+        <rect x="18" y="10" width="32" height="52" rx="16" fill="url(#gInspector)"/>
+        <g class="face-normal">
+          <circle cx="28" cy="30" r="3.4" fill="#10191D"/>
+          <circle cx="40" cy="30" r="4.6" fill="#10191D" stroke="#F8E7B9" stroke-width="1.8"/>
+          <path d="M 30 41 Q 34 44 38 41" stroke="#10191D" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        <g class="face-react">
+          <path d="M 24 27 L 31 30" stroke="#10191D" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M 44 27 L 37 30" stroke="#10191D" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="28" cy="33" r="2.2" fill="#10191D"/>
+          <circle cx="40" cy="33" r="2.2" fill="#10191D"/>
+          <path d="M 29 44 Q 34 40 39 44" stroke="#10191D" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        <g class="scan-lens">
+          <circle cx="58" cy="40" r="7.5" fill="#182328" fill-opacity="0.35" stroke="#F8E7B9" stroke-width="2.4"/>
+          <line x1="63.5" y1="45.5" x2="70" y2="52" stroke="var(--agent-inspector-lo)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g class="stamp-check">
+          <rect x="57" y="14" width="21" height="20" rx="4.5" fill="#213037" stroke="#D9A441" stroke-width="1.8"/>
+          <path d="M 62 24 L 66 28 L 74 20" stroke="#5CA88A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 4. Queue Sorter: Rounded Square body (#5CA88A sage-mint), stacking 3 mini database blocks -->
+  <div class="roam-actor actor-sorter" data-agent="sorter" data-label="&gt;_&lt;" data-p="1,0.3,15,!,0.48,0.82">
+    <span class="comic-pop" aria-hidden="true"></span>
+    <div class="actor-body">
+      <svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="gSorter" cx="32%" cy="26%" r="74%">
+            <stop offset="0%" stop-color="#90D4B9"/>
+            <stop offset="65%" stop-color="var(--agent-sorter)"/>
+            <stop offset="100%" stop-color="var(--agent-sorter-lo)"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="35" cy="77" rx="18" ry="3.6" fill="var(--ink)" opacity="0.22"/>
+        <rect class="leg-l" x="22" y="59" width="7" height="14" rx="3.5" fill="var(--agent-sorter-lo)"/>
+        <rect class="leg-r" x="41" y="59" width="7" height="14" rx="3.5" fill="var(--agent-sorter-lo)"/>
+        <rect x="14" y="19" width="42" height="42" rx="9" fill="url(#gSorter)"/>
+        <g class="face-normal">
+          <circle cx="27" cy="35" r="2.6" fill="#10191D"/>
+          <circle cx="43" cy="35" r="2.6" fill="#10191D"/>
+          <path d="M 28 44 Q 35 49 42 44" stroke="#10191D" stroke-width="2.3" stroke-linecap="round"/>
+        </g>
+        <g class="face-react">
+          <path d="M 23 32 L 29 35.5 L 23 39" stroke="#10191D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 47 32 L 41 35.5 L 47 39" stroke="#10191D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="23" cy="43" rx="3.6" ry="2.1" fill="#E07A5F" opacity="0.78"/>
+          <ellipse cx="47" cy="43" rx="3.6" ry="2.1" fill="#E07A5F" opacity="0.78"/>
+          <path d="M 31 46 Q 35 43 39 46" stroke="#10191D" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <rect x="59" y="50" width="18" height="9" rx="3" fill="var(--agent-sorter-lo)"/>
+        <rect x="59" y="39" width="18" height="9" rx="3" fill="var(--agent-sorter)"/>
+        <g class="ledger-lift">
+          <rect x="59" y="26" width="18" height="9" rx="3" fill="#90D4B9" stroke="var(--agent-sorter-lo)" stroke-width="1.6"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 5. Glitch Gremlin: Spiky Star body (#B86B8B plum-rose), fluttering wings + mischievous spark -->
+  <div class="roam-actor actor-gremlin" data-agent="gremlin" data-label="NOPE!" data-p="0.58,-0.92,12,?,0.88,0.72">
+    <span class="comic-pop" aria-hidden="true"></span>
+    <div class="actor-body">
+      <svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="gGremlin" cx="35%" cy="30%" r="72%">
+            <stop offset="0%" stop-color="#DF9BB7"/>
+            <stop offset="65%" stop-color="var(--agent-gremlin)"/>
+            <stop offset="100%" stop-color="var(--agent-gremlin-lo)"/>
+          </radialGradient>
+        </defs>
+        <ellipse class="bug-wing" cx="22" cy="24" rx="14" ry="7" fill="#DF9BB7" opacity="0.62"/>
+        <ellipse class="bug-wing" cx="62" cy="24" rx="14" ry="7" fill="#DF9BB7" opacity="0.62"/>
+        <polygon points="42,12 49,24 63,21 57,34 68,44 55,51 58,64 44,58 34,68 31,55 17,56 24,43 14,33 27,29 24,16 37,23" fill="url(#gGremlin)"/>
+        <g class="face-normal">
+          <path d="M 30 35 L 37 39 L 30 42" stroke="#10191D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 54 35 L 47 39 L 54 42" stroke="#10191D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 33 49 L 37.5 47 L 42 50 L 46.5 47 L 51 49" stroke="#10191D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g class="face-react">
+          <circle cx="34" cy="38" r="4.2" stroke="#10191D" stroke-width="2"/>
+          <circle cx="34" cy="38" r="1.4" fill="#10191D"/>
+          <circle cx="50" cy="38" r="4.2" stroke="#10191D" stroke-width="2"/>
+          <circle cx="50" cy="38" r="1.4" fill="#10191D"/>
+          <path d="M 35 49 Q 42 44 49 49" stroke="#10191D" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        <path class="gremlin-spark" d="M 71 14 L 66 23 H 72 L 68 32 L 78 21 H 72 Z" fill="#D9A441"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- Corner Roaming Agents Pause/Play Toggle -->
+<button type="button" class="ambient-toggle" id="ambientToggle" aria-pressed="false">
+  <span id="ambientLabel">Pause agents</span>
+</button>

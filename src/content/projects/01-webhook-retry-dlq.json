@@ -1,0 +1,51 @@
+{
+  "order": 1,
+  "projectId": "webhook-retry-dlq",
+  "slug": "n8n-webhook-retry-dlq-engine",
+  "num": "01",
+  "bentoSpan": "bento-6",
+  "badge": "7/7 E2E PASSED",
+  "title": "Webhook Retry & Dead-Letter Queue Engine",
+  "category": "Automation",
+  "summary": "Stops silent webhook drops by verifying signatures up front, retrying failed API calls with PostgreSQL row locks, and parking broken payloads for replay.",
+  "problem": "When a downstream API times out or rate-limits, standard webhook workflows quietly lose customer orders and leave ops teams guessing what went missing.",
+  "proof": [
+    "Pure-JS SHA-256 and HMAC-SHA-256 signature verification before any payload enters the pipeline",
+    "PostgreSQL FOR UPDATE SKIP LOCKED dead-letter queue worker preventing duplicate parallel retries",
+    "7/7 PASSED timestamped end-to-end test report included in the repository",
+    "Paired with live Official n8n Verified Creator template #24604"
+  ],
+  "stack": [
+    "n8n",
+    "PostgreSQL",
+    "HMAC-SHA-256",
+    "DLQ Worker"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/n8n-webhook-retry-dlq-engine",
+  "templateUrl": "https://n8n.io/workflows/24604",
+  "templateLabel": "Live n8n Template #24604",
+  "screenshot": "../../assets/screenshots/01-webhook-retry-dlq.png",
+  "screenshotAlt": "Architecture diagram for Webhook Retry and Dead-Letter Queue Engine",
+  "steps": [
+    {
+      "code": "01",
+      "node": "HMAC Gate",
+      "detail": "Checks raw payloads with pure-JS SHA-256 / HMAC-SHA-256 signatures and rejects invalid calls on arrival."
+    },
+    {
+      "code": "02",
+      "node": "PG Lock Queue",
+      "detail": "Stores jobs in PostgreSQL and claims retry batches safely with FOR UPDATE SKIP LOCKED across workers."
+    },
+    {
+      "code": "03",
+      "node": "Backoff & DLQ",
+      "detail": "Retries transient 429/5xx errors on timed intervals and moves exhausted payloads to an inspectable DLQ table."
+    },
+    {
+      "code": "04",
+      "node": "7/7 E2E Audit",
+      "detail": "Verified against a timestamped 7/7 PASSED end-to-end suite covering valid, invalid, retried, and DLQ events."
+    }
+  ]
+}

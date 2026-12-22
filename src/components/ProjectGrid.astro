@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+
+const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="band" id="work" data-scene-trigger="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="section-label">Selected work</p>
+        <h2>Nine verified builds, ready to inspect</h2>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-pill" data-filter="All" aria-pressed="true">All</button>
+        <button type="button" class="filter-pill" data-filter="OSS Tools" aria-pressed="false">OSS Tools</button>
+        <button type="button" class="filter-pill" data-filter="Automation" aria-pressed="false">Automation</button>
+        <button type="button" class="filter-pill" data-filter="Agent Skills" aria-pressed="false">Agent Skills</button>
+        <button type="button" class="filter-pill" data-filter="AI Apps" aria-pressed="false">AI Apps</button>
+      </div>
+    </div>
+
+    <div class="bento-grid reveal" id="bentoGrid">
+      {entries.map(({ data }) => (
+        <button
+          type="button"
+          class={`bento-card ${data.bentoSpan}`}
+          data-project-id={data.projectId}
+          data-category={data.category}
+          data-cursor="Inspect"
+        >
+          <div class="card-preview">
+            <Picture
+              src={data.screenshot}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[480, 800, 1280]}
+              sizes="(max-width: 768px) 92vw, (max-width: 980px) 48vw, 560px"
+              alt={data.screenshotAlt}
+              class="card-preview-img"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="preview-chip">Interactive preview</span>
+          </div>
+
+          <div class="bento-top">
+            <div class="bento-meta-row">
+              <span class="bento-num">{data.num}</span>
+              <span class="bento-badge">{data.badge}</span>
+            </div>
+            <span class="corner-glyph">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M 4 12 L 12 4 M 6 4 H 12 V 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </div>
+
+          <div class="bento-body">
+            <div class="bento-title">{data.title}</div>
+            <p class="bento-summary">{data.summary}</p>
+          </div>
+
+          <div class="bento-foot">
+            <div class="bento-tags">
+              {data.stack.slice(0, 3).map((tag) => (
+                <span class="bento-tag">{tag}</span>
+              ))}
+            </div>
+            <span class="bento-inspect">Open breakdown</span>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

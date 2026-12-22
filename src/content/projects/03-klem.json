@@ -1,0 +1,45 @@
+{
+  "order": 3,
+  "projectId": "klem",
+  "slug": "klem",
+  "num": "03",
+  "bentoSpan": "bento-4",
+  "badge": "15/15 CI Green",
+  "title": "klem — MCP Schema Lockfile & Drift Gate",
+  "category": "OSS Tools",
+  "summary": "Catches silent MCP tool schema drift before it breaks agents, using lockfiles, SSRF-guarded security preflight, and a 5-tier CI gate.",
+  "problem": "Remote and local stdio MCP servers can change tool schemas or descriptions without warning, silently breaking agent calls or introducing prompt-injection risks.",
+  "proof": [
+    "Supports both remote and local stdio MCP servers with deterministic schema lockfiles",
+    "SSRF-guarded security preflight and 5-tier drift CI gate blocking risky changes before deploy",
+    "Apache-2.0 TypeScript OSS package with 15/15 green tests on Node 20 and Node 22 GitHub Actions CI"
+  ],
+  "stack": [
+    "TypeScript",
+    "MCP Security",
+    "Apache-2.0",
+    "Node 20/22 CI"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/klem",
+  "templateUrl": "",
+  "templateLabel": "",
+  "screenshot": "../../assets/screenshots/03-klem.png",
+  "screenshotAlt": "klem repository banner showing MCP Schema Lockfile and Drift Gate",
+  "steps": [
+    {
+      "code": "01",
+      "node": "SSRF Preflight",
+      "detail": "Validates remote and local stdio MCP endpoints through an SSRF-guarded security check."
+    },
+    {
+      "code": "02",
+      "node": "Lock Snapshot",
+      "detail": "Pins exact tool names, JSON schemas, and hashes into a version-controlled lockfile."
+    },
+    {
+      "code": "03",
+      "node": "5-Tier Gate",
+      "detail": "Classifies schema diffs across 5 severity tiers and fails CI automatically on breaking or unsafe drift."
+    }
+  ]
+}

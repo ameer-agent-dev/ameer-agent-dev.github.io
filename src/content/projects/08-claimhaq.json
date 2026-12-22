@@ -1,0 +1,45 @@
+{
+  "order": 8,
+  "projectId": "claimhaq",
+  "slug": "claimhaq",
+  "num": "08",
+  "bentoSpan": "bento-5",
+  "badge": "$0 Hosting",
+  "title": "ClaimHaq",
+  "category": "AI Apps",
+  "summary": "$0 compute and hosting TypeScript AI agent web app stress-tested with adversarial Vitest and Playwright suites.",
+  "problem": "Most AI demo apps only work on tidy inputs and rack up server bills as soon as real users try edge cases.",
+  "proof": [
+    "$0 compute and hosting architecture built as a TypeScript AI agent web application",
+    "Adversarial Vitest unit suite testing logic boundaries and malformed inputs",
+    "Automated Playwright end-to-end browser verification across real user flows"
+  ],
+  "stack": [
+    "TypeScript",
+    "AI Agent App",
+    "Vitest",
+    "Playwright"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/claimhaq",
+  "templateUrl": "",
+  "templateLabel": "",
+  "screenshot": "../../assets/screenshots/08-claimhaq.png",
+  "screenshotAlt": "GitHub repository page for ClaimHaq TypeScript AI agent app",
+  "steps": [
+    {
+      "code": "01",
+      "node": "Input Guard",
+      "detail": "Validates and structures user inputs client-side before invoking any agent step."
+    },
+    {
+      "code": "02",
+      "node": "$0 Runtime",
+      "detail": "Runs on a $0 compute and hosting architecture so there is zero idle server overhead."
+    },
+    {
+      "code": "03",
+      "node": "Adversarial QA",
+      "detail": "Checked against adversarial Vitest unit suites and automated Playwright browser tests."
+    }
+  ]
+}

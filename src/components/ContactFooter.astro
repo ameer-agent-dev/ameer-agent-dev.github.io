@@ -1,0 +1,98 @@
+---
+import { INTENTS, LLMS_TXT } from '../data/llms';
+
+const intentList = (Object.entries(INTENTS) as [keyof typeof INTENTS, (typeof INTENTS)[keyof typeof INTENTS]][]).map(
+  ([key, cfg]) => ({
+    key,
+    label: cfg.label,
+    hint: cfg.hint,
+    mailHref: `mailto:freelancers.hamza@gmail.com?subject=${encodeURIComponent(cfg.subject)}&body=${encodeURIComponent(cfg.body)}`,
+    waHref: `https://wa.me/923032205242?text=${encodeURIComponent(cfg.wa)}`,
+  }),
+);
+const defaultIntent = intentList[0];
+---
+<footer class="site-footer" id="contact" data-scene-trigger="contact">
+  <div class="wrap">
+    <div class="dispatch-console reveal" id="dispatchConsole">
+      <div class="dispatch-top">
+        <div>
+          <p class="section-label">Dispatch console</p>
+          <h2>Tell me what you're building</h2>
+        </div>
+        <div class="clock-pill" aria-live="polite">
+          <span class="clock-pulse" aria-hidden="true"></span>
+          <span id="karachiClock">Karachi --:-- PKT</span>
+        </div>
+      </div>
+
+      <p class="intent-label">Pick a topic to pre-fill your Email or WhatsApp note:</p>
+      <div class="intent-chips" role="group" aria-label="Select contact intent">
+        {intentList.map((item, idx) => (
+          <button
+            type="button"
+            class="intent-chip"
+            data-intent={item.key}
+            data-hint={item.hint}
+            data-mail={item.mailHref}
+            data-wa={item.waHref}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+      <p class="intent-hint" id="intentHint">{defaultIntent.hint}</p>
+
+      <div class="dispatch-actions-row">
+        <div class="dispatch-ctas">
+          <a class="btn-primary magnetic-cta dispatch-cta" id="dispatchEmail" href={defaultIntent.mailHref} data-cursor="Open">Send Email</a>
+          <a class="btn-secondary dispatch-cta" id="dispatchWa" href={defaultIntent.waHref} target="_blank" rel="noopener noreferrer" data-cursor="Open">WhatsApp +92 303 2205242</a>
+          <button type="button" class="btn-secondary dispatch-cta" id="copyEmailBtn" data-copy="freelancers.hamza@gmail.com" data-msg="Copied freelancers.hamza@gmail.com" data-cursor="Copy">Copy Email</button>
+          <a class="btn-secondary dispatch-cta" href="https://www.linkedin.com/in/ai-agent-developer/" target="_blank" rel="noopener noreferrer" data-cursor="Open">LinkedIn</a>
+        </div>
+
+        <div class="coffee-agent" id="coffeeAgent">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="coffeeBotGrad" cx="35%" cy="30%" r="72%">
+                <stop offset="0%" stop-color="var(--sprite-hi)"/>
+                <stop offset="100%" stop-color="var(--sprite-lo)"/>
+              </radialGradient>
+            </defs>
+            <path d="M 19 8 C 19 5 22 5 22 8" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M 26 7 C 26 4 29 4 29 7" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="11" y="13" width="24" height="24" rx="8" fill="url(#coffeeBotGrad)"/>
+            <path d="M 35 18 H 39 C 41 18 42 20 42 22.5 C 42 25 41 27 39 27 H 35" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="15" y="19" width="16" height="8" rx="4" fill="var(--sprite-visor)"/>
+            <circle cx="19.5" cy="23" r="1.8" fill="var(--accent)"/>
+            <circle cx="26.5" cy="23" r="1.8" fill="var(--accent)"/>
+            <path d="M 20 31 Q 23 33.5 26 31" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="coffee-caption" id="coffeeCaption" data-hover="Ready to send your message!">Coffee bot ready whenever you want to chat.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mode-bar">
+      <span class="footer-brand"><span class="footer-brand-mark"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="10,54 22,54 29,28 20,24" fill="currentColor"/><polygon points="54,54 42,54 35,28 44,24" fill="currentColor"/><rect x="24" y="9" width="16" height="16" rx="4" fill="var(--accent)"/><rect x="24" y="39" width="16" height="5" rx="2.5" fill="var(--accent)"/></svg></span><span>Ameer Hamza — Verified profile audited December 22, 2026</span></span>
+      <div class="mode-switch" role="group" aria-label="Toggle Human or Agent view">
+        <button type="button" class="mode-btn" id="modeHuman" aria-pressed="true">Human</button>
+        <button type="button" class="mode-btn" id="modeAgent" aria-pressed="false">Agent (/llms.txt)</button>
+      </div>
+    </div>
+
+    <div class="llms-panel" id="llmsPanel" hidden>
+      <div class="llms-head">
+        <span>/llms.txt — Machine-readable verified profile</span>
+        <div class="llms-head-actions">
+          <a class="step-nav-btn" href="/llms.txt" data-cursor="Open">Open raw /llms.txt</a>
+          <button type="button" class="step-nav-btn" id="copyLlmsBtn" data-msg="Copied /llms.txt payload" data-cursor="Copy">Copy text</button>
+        </div>
+      </div>
+      <pre class="llms-pre" id="llmsPre">{LLMS_TXT}</pre>
+    </div>
+  </div>
+</footer>
+
+<div class="agent-toast" id="agentToast" role="status" aria-live="polite"></div>

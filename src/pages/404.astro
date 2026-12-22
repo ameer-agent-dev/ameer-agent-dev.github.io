@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Page not found — Ameer Hamza"
+  description="That page does not exist on Ameer Hamza's portfolio. Return to the main site or read /llms.txt."
+  canonicalPath="/404"
+  includeJsonLd={false}
+>
+  <div class="not-found-shell">
+    <div class="wrap">
+      <div class="hero-topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="10,54 22,54 29,28 20,24" fill="currentColor"/><polygon points="54,54 42,54 35,28 44,24" fill="currentColor"/><rect x="24" y="9" width="16" height="16" rx="4" fill="var(--accent)"/><rect x="24" y="39" width="16" height="5" rx="2.5" fill="var(--accent)"/></svg></span>
+          <span>Ameer Hamza</span>
+        </a>
+        <button type="button" class="theme-icon-btn" id="notFoundThemeToggle" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg></button>
+      </div>
+    </div>
+
+    <main class="not-found-main">
+      <div class="wrap">
+        <div class="not-found-card">
+          <p class="not-found-code">Error 404</p>
+          <h1>Page not found</h1>
+          <p>That route does not exist on this site. Head back to the main portfolio or open /llms.txt for a plain-text summary of Ameer Hamza's work.</p>
+          <div class="cta-row">
+            <a class="btn-primary" href="/">Back to portfolio</a>
+            <a class="btn-secondary" href="/llms.txt">Read /llms.txt</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('notFoundThemeToggle');
+      if (!btn) return;
+      var root = document.documentElement;
+      function sync() {
+        var cur = root.getAttribute('data-theme') || 'dark';
+        var label = cur === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      }
+      sync();
+      btn.addEventListener('click', function () {
+        var next = (root.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { window.localStorage.setItem('ameer-v1-slate-teal-theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+</BaseLayout>

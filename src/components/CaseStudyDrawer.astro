@@ -1,0 +1,119 @@
+---
+import { getCollection } from 'astro:content';
+
+const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="caseDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-handle" aria-hidden="true"></div>
+  <div class="drawer-header">
+    <div>
+      <p class="section-label" id="drawerCategory"></p>
+      <h2 id="drawerTitle"></h2>
+    </div>
+    <button type="button" class="drawer-close" id="drawerClose" aria-label="Close case study">Esc</button>
+  </div>
+  <div class="drawer-body">
+    <div>
+      <p class="drawer-block-title">Problem</p>
+      <p class="drawer-problem" id="drawerProblem"></p>
+    </div>
+
+    <div>
+      <p class="drawer-block-title">Interactive workflow stepper &amp; architecture</p>
+      <div class="schematic-box">
+        <div id="schematicMount"></div>
+        <div class="step-progress" aria-hidden="true">
+          <div class="step-progress-fill" id="stepProgressFill"></div>
+        </div>
+        <div class="stepper-controls">
+          <div class="stepper-tabs" id="stepperTabs" role="tablist"></div>
+          <div class="step-nav-btns">
+            <button type="button" class="step-nav-btn" id="stepPrev">Prev</button>
+            <button type="button" class="step-nav-btn" id="stepNext">Next</button>
+          </div>
+        </div>
+        <div class="step-detail-box" id="stepDetail"></div>
+      </div>
+    </div>
+
+    <div>
+      <p class="drawer-block-title">Verified engineering proof</p>
+      <ul class="proof-list" id="drawerProofs"></ul>
+    </div>
+
+    <div>
+      <p class="drawer-block-title">Core stack</p>
+      <div class="stack-row" id="drawerStack"></div>
+    </div>
+
+    <div class="drawer-links" id="drawerLinks"></div>
+  </div>
+</aside>
+
+{entries.map(({ data }) => {
+  const count = data.steps.length;
+  const boxW = count === 4 ? 114 : 150;
+  const gap = count === 4 ? 22 : 34;
+  const startX = (540 - (count * boxW + (count - 1) * gap)) / 2;
+  return (
+    <template
+      id={`tpl-${data.projectId}`}
+      data-drawer-category={`${data.category} — ${data.badge}`}
+      data-drawer-title={data.title}
+      data-drawer-problem={data.problem}
+    >
+      <div data-slot="schematicMount">
+        <svg viewBox="0 0 540 116" role="img" aria-label={`${data.title} architecture schematic`}>
+          {data.steps.map((st, idx) => {
+            const x = startX + idx * (boxW + gap);
+            return (
+              <>
+                {idx < count - 1 && (
+                  <line class="sch-line" data-idx={idx} x1={x + boxW} y1="56" x2={x + boxW + gap} y2="56" />
+                )}
+                <g class={`sch-node${idx === 0 ? ' is-active' : ''}`} data-idx={idx}>
+                  <rect x={x} y="24" width={boxW} height="66" rx="8" />
+                  <text x={x + 10} y="47" fill="var(--accent)" font-family="monospace" font-size="10">{`STEP ${st.code}`}</text>
+                  <text class="sch-node-label" x={x + 10} y="70" fill="var(--ink)" font-family="sans-serif" font-size="12">{st.node}</text>
+                </g>
+              </>
+            );
+          })}
+        </svg>
+      </div>
+      <div data-slot="stepperTabs">
+        {data.steps.map((st, idx) => (
+          <button
+            type="button"
+            class="step-tab"
+            role="tab"
+            data-idx={idx}
+            data-detail={`${st.code} — ${st.node}: ${st.detail}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+          >
+            {`${st.code} ${st.node}`}
+          </button>
+        ))}
+      </div>
+      <ul data-slot="drawerProofs">
+        {data.proof.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <div data-slot="drawerStack">
+        {data.stack.map((tech) => (
+          <span class="stack-chip">{tech}</span>
+        ))}
+      </div>
+      <div data-slot="drawerLinks">
+        <a class="btn-primary" href={data.repoUrl} target="_blank" rel="noopener noreferrer">View GitHub repo</a>
+        {data.templateUrl && (
+          <a class="btn-secondary" href={data.templateUrl} target="_blank" rel="noopener noreferrer">
+            {data.templateLabel || 'View n8n template'}
+          </a>
+        )}
+      </div>
+    </template>
+  );
+})}

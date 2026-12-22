@@ -1,0 +1,66 @@
+---
+import { Picture } from 'astro:assets';
+import portraitDark from '../assets/ameer-dark-smile.webp';
+import portraitLight from '../assets/ameer-light-smile.webp';
+---
+<section class="band band-hero" data-scene-trigger="hero">
+  <div class="wrap">
+    <div class="hero-topbar">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="10,54 22,54 29,28 20,24" fill="currentColor"/><polygon points="54,54 42,54 35,28 44,24" fill="currentColor"/><rect x="24" y="9" width="16" height="16" rx="4" fill="var(--accent)"/><rect x="24" y="39" width="16" height="5" rx="2.5" fill="var(--accent)"/></svg></span>
+        <span>Ameer Hamza</span>
+      </a>
+      <button type="button" class="theme-icon-btn" id="heroThemeToggle" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg></button>
+    </div>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="stamp-row">
+        <span class="step-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>Karachi, Pakistan — Remote worldwide</span>
+      </div>
+      <h1>I build AI agents and automations your team can actually trust.</h1>
+      <p class="hero-sub">I ship self-hosted n8n workflows, open-source MCP security tools, and tested TypeScript apps you can actually rely on.</p>
+      <div class="cta-row">
+        <a class="btn-primary magnetic-cta" href="#contact" data-cursor="Open">Start a conversation</a>
+        <a class="btn-secondary magnetic-cta" href="#work" data-cursor="Open">See 9 verified builds</a>
+      </div>
+    </div>
+
+    <div class="portrait-stage" id="portraitStage">
+      <div class="portrait-halo" id="portraitHalo" aria-hidden="true"></div>
+      <div class="portrait-tilt" id="portraitTilt">
+        <div class="portrait-feather">
+          <Picture
+            src={portraitDark}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            widths={[480, 760, 1140]}
+            sizes="(max-width: 980px) 84vw, 440px"
+            alt="Ameer Hamza smiling softly in a warm off-white crewneck t-shirt"
+            pictureAttributes={{ class: 'portrait-picture' }}
+            class="portrait-img portrait-dark"
+            loading="eager"
+            decoding="sync"
+            fetchpriority="high"
+          />
+          <Picture
+            src={portraitLight}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            widths={[480, 760, 1140]}
+            sizes="(max-width: 980px) 84vw, 440px"
+            alt="Ameer Hamza smiling softly in a deep petrol-teal crewneck t-shirt"
+            pictureAttributes={{ class: 'portrait-picture' }}
+            class="portrait-img portrait-light"
+            loading="eager"
+            decoding="sync"
+          />
+        </div>
+      </div>
+      <div class="orbit-pill pill-a" data-orbit="1.3">105 n8n workflows</div>
+      <div class="orbit-pill pill-b" data-orbit="-1.1">7/7 E2E Tested</div>
+      <div class="orbit-pill pill-c" data-orbit="0.9">n8n Verified Creator</div>
+    </div>
+  </div>
+</section>

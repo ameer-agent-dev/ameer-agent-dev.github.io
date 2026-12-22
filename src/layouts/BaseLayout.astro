@@ -1,0 +1,124 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  includeJsonLd?: boolean;
+}
+
+const {
+  title = 'Ameer Hamza — Agentic AI & Automation Engineer',
+  description = 'Ameer Hamza builds self-hosted n8n workflows, open-source MCP security tools, and tested TypeScript AI apps teams can trust.',
+  canonicalPath = '/',
+  includeJsonLd = true,
+} = Astro.props;
+
+const siteOrigin = 'https://ameer-agent-dev.github.io';
+const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
+const ogImageUrl = `${siteOrigin}/og-card.png`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteOrigin}/#person`,
+      name: 'Ameer Hamza',
+      alternateName: 'ameer-agent-dev',
+      url: `${siteOrigin}/`,
+      jobTitle: 'Agentic AI & Automation Engineer',
+      description,
+      email: 'mailto:freelancers.hamza@gmail.com',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Karachi',
+        addressCountry: 'PK',
+      },
+      sameAs: [
+        'https://github.com/ameer-agent-dev',
+        'https://www.linkedin.com/in/ai-agent-developer/',
+        'https://n8n.io/creators/ameer/',
+        'https://www.skills.sh/ameer-agent-dev',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteOrigin}/#website`,
+      url: `${siteOrigin}/`,
+      name: 'Ameer Hamza',
+      description,
+      publisher: { '@id': `${siteOrigin}/#person` },
+    },
+  ],
+};
+const jsonLdText = JSON.stringify(jsonLd).replaceAll('</', '<\\/');
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ameer Hamza" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ameer Hamza — Agentic AI & Automation Engineer portfolio card" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
+
+  <link rel="icon" id="dynamicFavicon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script is:inline>
+    (function () {
+      var key = 'ameer-v1-slate-teal-theme';
+      var theme = 'dark';
+      try {
+        var saved = window.localStorage.getItem(key);
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      function syncFav(t) {
+        var fav = document.getElementById('dynamicFavicon');
+        if (!fav) return;
+        var isLight = t === 'light';
+        var bg = isLight ? '#CFD9D7' : '#182328';
+        var ink = isLight ? '#142025' : '#E6ECEE';
+        var accent = isLight ? '#155560' : '#67B8C4';
+        var svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">' +
+          '<rect width="64" height="64" rx="14" fill="' + bg + '"/>' +
+          '<polygon points="10,54 22,54 29,28 20,24" fill="' + ink + '"/>' +
+          '<polygon points="54,54 42,54 35,28 44,24" fill="' + ink + '"/>' +
+          '<rect x="24" y="9" width="16" height="16" rx="4" fill="' + accent + '"/>' +
+          '<rect x="24" y="39" width="16" height="5" rx="2.5" fill="' + accent + '"/>' +
+          '</svg>';
+        fav.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
+      }
+      window.__syncFav = syncFav;
+      syncFav(theme);
+    })();
+  </script>
+
+  {includeJsonLd && <script type="application/ld+json" set:html={jsonLdText} />}
+</head>
+<body>
+  <slot />
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+handoff/
+logos/
+potraits/
+.verify/
+test-results/
+playwright-report/
+.env
+.env.*
+*.log

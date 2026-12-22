@@ -1,0 +1,51 @@
+{
+  "order": 2,
+  "projectId": "invoice-3way-match",
+  "slug": "n8n-invoice-3way-match-automation",
+  "num": "02",
+  "bentoSpan": "bento-6",
+  "badge": "7/7 E2E PASSED",
+  "title": "Invoice 3-Way Match Automation",
+  "category": "Automation",
+  "summary": "Replaces slow manual spreadsheet checks by matching vendor PDFs against purchase orders and receiving logs before any payout clears.",
+  "problem": "Finance teams spend hours comparing scanned PDFs, partial shipments, and POs by hand, which risks overpayments and delays vendor disputes.",
+  "proof": [
+    "pdfplumber and Tesseract OCR extraction for both digital and scanned vendor PDFs",
+    "PostgreSQL NUMERIC(12,2) cumulative split-shipment ledger preventing floating-point rounding drift",
+    "MinIO object storage for immutable source files and Gotenberg for automated dispute PDFs",
+    "48-hour SLA escalation with a read-only AI gate and 7/7 PASSED end-to-end test report"
+  ],
+  "stack": [
+    "n8n",
+    "PostgreSQL NUMERIC(12,2)",
+    "pdfplumber + OCR",
+    "MinIO + Gotenberg"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/n8n-invoice-3way-match-automation",
+  "templateUrl": "",
+  "templateLabel": "",
+  "screenshot": "../../assets/screenshots/02-invoice-3way-match.png",
+  "screenshotAlt": "Architecture diagram for Invoice 3-Way Match Automation",
+  "steps": [
+    {
+      "code": "01",
+      "node": "OCR & Store",
+      "detail": "Reads invoice lines with pdfplumber and Tesseract OCR while archiving raw PDFs in MinIO."
+    },
+    {
+      "code": "02",
+      "node": "Ledger Match",
+      "detail": "Tracks cumulative split shipments inside PostgreSQL using exact NUMERIC(12,2) precision."
+    },
+    {
+      "code": "03",
+      "node": "Read-Only AI",
+      "detail": "Uses a read-only AI gate to explain variance context without ever giving the model write or payout rights."
+    },
+    {
+      "code": "04",
+      "node": "Dispute & SLA",
+      "detail": "Builds dispute packets with Gotenberg and escalates unresolved holds on a 48-hour SLA clock."
+    }
+  ]
+}

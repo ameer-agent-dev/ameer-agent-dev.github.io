@@ -1,0 +1,21 @@
+{
+  "order": 2,
+  "metric": "3 live templates",
+  "title": "Official n8n Verified Creator",
+  "url": "https://n8n.io/creators/ameer/",
+  "detail": "Reviewed workflows published directly on the official n8n creator directory.",
+  "templateLinks": [
+    {
+      "label": "#24604",
+      "url": "https://n8n.io/workflows/24604"
+    },
+    {
+      "label": "#24860",
+      "url": "https://n8n.io/workflows/24860"
+    },
+    {
+      "label": "#24963",
+      "url": "https://n8n.io/workflows/24963"
+    }
+  ]
+}

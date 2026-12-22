@@ -1,0 +1,45 @@
+{
+  "order": 4,
+  "projectId": "stuw",
+  "slug": "stuw",
+  "num": "04",
+  "bentoSpan": "bento-4",
+  "badge": "11/11 CI Green",
+  "title": "stuw — SQLite WAL Queue & Idempotency Sidecar",
+  "category": "OSS Tools",
+  "summary": "Stops slow n8n MCP webhooks from timing out by queuing jobs in an async SQLite WAL sidecar with built-in idempotency keys.",
+  "problem": "Long-running n8n workflows exceed MCP client HTTP timeouts, causing clients to retry and accidentally trigger duplicate work.",
+  "proof": [
+    "Lightweight async SQLite WAL queue backed by better-sqlite3 with zero external broker overhead",
+    "Deterministic idempotency sidecar deduplicating retried MCP webhook triggers",
+    "Apache-2.0 TypeScript OSS package with 11/11 green tests on Node 22 and Node 24 GitHub Actions CI"
+  ],
+  "stack": [
+    "TypeScript",
+    "better-sqlite3 WAL",
+    "Apache-2.0",
+    "Node 22/24 CI"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/stuw",
+  "templateUrl": "",
+  "templateLabel": "",
+  "screenshot": "../../assets/screenshots/04-stuw.png",
+  "screenshotAlt": "stuw repository banner showing SQLite WAL Queue and Idempotency Sidecar",
+  "steps": [
+    {
+      "code": "01",
+      "node": "Dedup Intake",
+      "detail": "Accepts incoming MCP webhook calls immediately and checks idempotency keys to stop duplicate runs."
+    },
+    {
+      "code": "02",
+      "node": "SQLite WAL",
+      "detail": "Persists queued jobs safely in a lightweight better-sqlite3 WAL database without Redis or RabbitMQ."
+    },
+    {
+      "code": "03",
+      "node": "Async Worker",
+      "detail": "Dispatches work to slow n8n flows asynchronously and exposes clean status polling back to the caller."
+    }
+  ]
+}

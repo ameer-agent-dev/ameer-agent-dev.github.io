@@ -1,0 +1,45 @@
+{
+  "order": 6,
+  "projectId": "bank-recon-ar",
+  "slug": "n8n-b2b-bank-recon-ar-chaser",
+  "num": "06",
+  "bentoSpan": "bento-7",
+  "badge": "PostgreSQL Suite",
+  "title": "B2B Bank Reconciliation & AR Chaser",
+  "category": "Automation",
+  "summary": "Matches incoming bank transfers to open invoices in PostgreSQL and sends polite overdue reminders that stop the moment payment lands.",
+  "problem": "Unmatched bank transfers sit in statements for days while teams manually check spreadsheets to decide who needs a payment reminder.",
+  "proof": [
+    "Self-hosted n8n reconciliation and accounts-receivable follow-up suite",
+    "Backed by deterministic relational schema in suite-05-postgres.sql",
+    "Separates transaction matching state from outbound reminder cadence for clean finance logs"
+  ],
+  "stack": [
+    "n8n",
+    "PostgreSQL",
+    "suite-05-postgres.sql",
+    "AR Ops"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/n8n-b2b-bank-recon-ar-chaser",
+  "templateUrl": "",
+  "templateLabel": "",
+  "screenshot": "../../assets/screenshots/06-bank-recon-ar.png",
+  "screenshotAlt": "Orchestrator overview for B2B Bank Reconciliation and AR Chaser",
+  "steps": [
+    {
+      "code": "01",
+      "node": "Ingest Feed",
+      "detail": "Loads incoming bank entries and open invoice balances into the relational schema in suite-05-postgres.sql."
+    },
+    {
+      "code": "02",
+      "node": "Match Rules",
+      "detail": "Pairs settled transfers with open receivables deterministically and flags partial remittances for review."
+    },
+    {
+      "code": "03",
+      "node": "AR Cadence",
+      "detail": "Sends state-aware follow-ups only for verified unpaid invoices and halts immediately once cleared."
+    }
+  ]
+}

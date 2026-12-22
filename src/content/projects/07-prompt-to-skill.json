@@ -1,0 +1,45 @@
+{
+  "order": 7,
+  "projectId": "prompt-to-skill",
+  "slug": "prompt-to-skill",
+  "num": "07",
+  "bentoSpan": "bento-5",
+  "badge": "CI Validated",
+  "title": "Prompt-to-Skill",
+  "category": "Agent Skills",
+  "summary": "Turns messy recurring prompts into clean, portable Open Agent Skill packages validated automatically by GitHub Actions CI.",
+  "problem": "One-off chat prompts break as soon as another teammate tries to reuse them or move them to a different agent runtime.",
+  "proof": [
+    "Portable Open Agent Skill packager producing structured SKILL.md modules with explicit boundaries",
+    "Automated GitHub Actions CI checks validating skill frontmatter and packaging hygiene",
+    "Open-source MIT repository maintained directly on GitHub"
+  ],
+  "stack": [
+    "Open Agent Skills",
+    "SKILL.md",
+    "GitHub Actions CI",
+    "MIT"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/prompt-to-skill",
+  "templateUrl": "",
+  "templateLabel": "",
+  "screenshot": "../../assets/screenshots/07-prompt-to-skill.png",
+  "screenshotAlt": "GitHub repository page for prompt-to-skill Open Agent Skill packager",
+  "steps": [
+    {
+      "code": "01",
+      "node": "Scope Audit",
+      "detail": "Pulls trigger rules, non-goals, inputs, and failure boundaries out of a rough recurring prompt."
+    },
+    {
+      "code": "02",
+      "node": "Package Spec",
+      "detail": "Builds a portable SKILL.md bundle with optional scripts and reference files cleanly separated."
+    },
+    {
+      "code": "03",
+      "node": "CI Validate",
+      "detail": "Runs GitHub Actions validation to enforce clean frontmatter and repeatable structure on every push."
+    }
+  ]
+}
