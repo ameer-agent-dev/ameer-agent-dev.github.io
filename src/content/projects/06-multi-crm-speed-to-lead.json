@@ -1,0 +1,51 @@
+{
+  "order": 6,
+  "projectId": "multi-crm-speed-to-lead",
+  "slug": "n8n-multi-crm-speed-to-lead-router",
+  "num": "06",
+  "bentoSpan": "bento-7",
+  "badge": "5 n8n Workflows",
+  "title": "Multi-CRM Speed-to-Lead Router",
+  "category": "Automation",
+  "summary": "Routes inbound leads across HubSpot, GoHighLevel, and Zoho with PostgreSQL RLS dedupe locks, deterministic ICP scoring, Slack AE approvals, and a 15-minute OAuth2 watchdog.",
+  "problem": "Multi-brand sales teams lose enterprise deals to slow manual lead checks, duplicate CRM contacts during webhook bursts, and expired weekend OAuth tokens.",
+  "proof": [
+    "Native Crypto HMAC-SHA256 ingress backed by atomic PostgreSQL RLS tenant dedupe locks and Redis 15m cache",
+    "Deterministic weighted ICP rubric with search-before-upsert across HubSpot, GoHighLevel, and Zoho CRM",
+    "Code-checked 3-sentence AI drafts routing enterprise deals (ICP >= 75) to 1-click Slack AE approval",
+    "15-minute OAuth2 token watchdog plus replayable PostgreSQL DLQ for exhausted upstream 5xx failures"
+  ],
+  "stack": [
+    "n8n",
+    "PostgreSQL RLS",
+    "Redis 7",
+    "HubSpot / GHL / Zoho"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/n8n-multi-crm-speed-to-lead-router",
+  "templateUrl": "",
+  "templateLabel": "",
+  "screenshot": "../../assets/screenshots/06-multi-crm-speed-to-lead.png",
+  "screenshotAlt": "n8n workflow canvas for Multi-CRM Speed-to-Lead Router",
+  "steps": [
+    {
+      "code": "01",
+      "node": "HMAC + Lock",
+      "detail": "Verifies HMAC-SHA256 signatures and acquires an atomic PostgreSQL RLS lock with Redis 15m cache."
+    },
+    {
+      "code": "02",
+      "node": "Enrich & Score",
+      "detail": "Absorbs 429 retries during enrichment and scores leads with a deterministic weighted ICP rubric."
+    },
+    {
+      "code": "03",
+      "node": "CRM Upsert",
+      "detail": "Runs search-before-upsert across HubSpot, GoHighLevel, or Zoho without spawning duplicates."
+    },
+    {
+      "code": "04",
+      "node": "Gate & Watch",
+      "detail": "Routes ICP >= 75 drafts to 1-click Slack AE approval while a 15m watchdog refreshes OAuth2 tokens."
+    }
+  ]
+}

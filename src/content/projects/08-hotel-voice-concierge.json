@@ -1,0 +1,51 @@
+{
+  "order": 8,
+  "projectId": "hotel-voice-concierge",
+  "slug": "hotel-voice-concierge",
+  "num": "08",
+  "bentoSpan": "bento-5",
+  "badge": "Live Demo · 5 Languages",
+  "title": "Hotel Voice Concierge",
+  "category": "Voice AI",
+  "summary": "Multilingual in-room QR hotel voice portal (EN/FR/ES/DE/PT) with regex PII redaction, deterministic pre-LLM human escalation, and BM25 property KB retrieval.",
+  "problem": "Front desks repeat the same Wi-Fi, checkout, and amenity answers in multiple languages, while unguarded chat wrappers risk leaking guest PII or mishandling urgent room issues.",
+  "proof": [
+    "Five-language support (EN, FR, ES, DE, PT) using browser MediaRecorder, SpeechRecognition, and speechSynthesis",
+    "Deterministic regex PII redactor plus sub-millisecond pre-LLM escalation gate before any model call",
+    "Canonical JSON property knowledge base retrieved via BM25 so answers stay grounded in real hotel policy",
+    "Lightweight ~56 MB peak local RSS stack with optional Groq LLM and zero-key grounded fallback"
+  ],
+  "stack": [
+    "FastAPI",
+    "5-Lang Voice UI",
+    "BM25 Retrieval",
+    "PII Redactor"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/hotel-voice-concierge",
+  "templateUrl": "https://ameer-agent-dev.github.io/hotel-voice-concierge/",
+  "templateLabel": "Try live demo",
+  "screenshot": "../../assets/screenshots/08-hotel-voice-concierge.png",
+  "screenshotAlt": "Live interactive sandbox for Hotel Voice Concierge multilingual guest portal",
+  "steps": [
+    {
+      "code": "01",
+      "node": "QR Voice UI",
+      "detail": "Captures guest speech across EN, FR, ES, DE, and PT directly from an in-room browser portal."
+    },
+    {
+      "code": "02",
+      "node": "PII & Escalate",
+      "detail": "Redacts sensitive fields by regex and triggers deterministic pre-LLM escalation on urgent requests."
+    },
+    {
+      "code": "03",
+      "node": "BM25 Lookup",
+      "detail": "Retrieves grounded hotel policy entries from the canonical property knowledge base via BM25."
+    },
+    {
+      "code": "04",
+      "node": "Spoken Reply",
+      "detail": "Returns concise grounded answers via Groq or zero-key fallback with browser speech synthesis."
+    }
+  ]
+}

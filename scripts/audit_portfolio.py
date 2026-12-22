@@ -103,15 +103,26 @@ EXACT_ALLOWED_URLS = {
     "https://wa.me/923032205242",
     "https://www.linkedin.com/in/ai-agent-developer/",
     "https://github.com/ameer-agent-dev",
+    "https://github.com/ameer-agent-dev/voice-candidate-screener",
+    "https://github.com/ameer-agent-dev/voice-ops-logger",
+    "https://github.com/ameer-agent-dev/hotel-voice-concierge",
+    "https://github.com/ameer-agent-dev/n8n-multilingual-voice-whatsapp-booking-guard",
+    "https://github.com/ameer-agent-dev/n8n-multi-crm-speed-to-lead-router",
     "https://github.com/ameer-agent-dev/n8n-webhook-retry-dlq-engine",
     "https://github.com/ameer-agent-dev/n8n-invoice-3way-match-automation",
     "https://github.com/ameer-agent-dev/klem",
     "https://github.com/ameer-agent-dev/stuw",
     "https://github.com/ameer-agent-dev/keur",
     "https://github.com/ameer-agent-dev/n8n-b2b-bank-recon-ar-chaser",
+    "https://github.com/ameer-agent-dev/n8n-rate-limited-outbound-ats-rescue",
+    "https://github.com/ameer-agent-dev/n8n-gdpr-support-triage-access-orchestrator",
+    "https://github.com/ameer-agent-dev/n8n-multicurrency-payroll-draft-invoicing",
     "https://github.com/ameer-agent-dev/prompt-to-skill",
     "https://github.com/ameer-agent-dev/claimhaq",
     "https://github.com/ameer-agent-dev/acord25-coi-auditor",
+    "https://ameer-agent-dev.github.io/voice-candidate-screener/",
+    "https://ameer-agent-dev.github.io/voice-ops-logger/",
+    "https://ameer-agent-dev.github.io/hotel-voice-concierge/",
     "https://n8n.io/creators/ameer/",
     "https://n8n.io/workflows/24604",
     "https://n8n.io/workflows/24860",
@@ -132,15 +143,18 @@ ALLOWED_URL_PREFIXES = (
 )
 
 REQUIRED_PROJECT_SLUGS = [
-    "n8n-webhook-retry-dlq-engine",
-    "n8n-invoice-3way-match-automation",
+    "voice-candidate-screener",
+    "n8n-multilingual-voice-whatsapp-booking-guard",
     "klem",
     "stuw",
     "keur",
-    "n8n-b2b-bank-recon-ar-chaser",
+    "n8n-multi-crm-speed-to-lead-router",
+    "voice-ops-logger",
+    "hotel-voice-concierge",
+    "n8n-webhook-retry-dlq-engine",
+    "n8n-invoice-3way-match-automation",
     "prompt-to-skill",
     "claimhaq",
-    "acord25-coi-auditor",
 ]
 
 PRIMITIVE_TAGS = {"path", "line", "circle", "rect", "polygon", "polyline", "ellipse"}
@@ -234,8 +248,8 @@ def audit_production_assets(dist_dir: Path) -> list[str]:
         llms_txt = llms_path.read_text(encoding="utf-8")
         if "https://ameeragents.pages.dev" not in llms_txt:
             errors.append("dist/llms.txt missing https://ameeragents.pages.dev")
-        if "ameer-agent-dev.github.io" in llms_txt:
-            errors.append("dist/llms.txt contains stale ameer-agent-dev.github.io URL")
+        if re.search(r"https?://ameer-agent-dev\.github\.io(?:/(?:llms\.txt|og-card\.png|robots\.txt|sitemap-index\.xml)?)?(?:\s|$)", llms_txt):
+            errors.append("dist/llms.txt contains stale root ameer-agent-dev.github.io portfolio URL")
 
     return errors
 
@@ -319,8 +333,8 @@ def audit_html(target_file: Path) -> list[str]:
             bad_imgs.append(src)
     if bad_imgs:
         errors.append(f"Non-Astro optimized <img> src found: {[s[:60] for s in bad_imgs]}")
-    if len(set(astro_imgs)) < 11:
-        errors.append(f"Expected >= 11 distinct optimized /_astro/ images (2 portraits + 9 project screenshots), found {len(set(astro_imgs))}")
+    if len(set(astro_imgs)) < 14:
+        errors.append(f"Expected >= 14 distinct optimized /_astro/ images (2 portraits + 12 project screenshots), found {len(set(astro_imgs))}")
 
     has_avif = any(".avif" in ss for ss in parser.source_srcsets)
     if not has_avif:
@@ -357,8 +371,10 @@ def audit_html(target_file: Path) -> list[str]:
         (js_combined, "Switch to light mode", 'Missing dynamic aria-label "Switch to light mode"'),
         (js_combined, "Switch to dark mode", 'Missing dynamic aria-label "Switch to dark mode"'),
         (src_ts, "cursorSeen", "Missing custom cursor hidden-before-pointermove guard in portfolio.ts"),
-        (html, "7/7 E2E Tested", 'Missing "7/7 E2E Tested" hero portrait pill'),
-        (html, "20 n8n suites", 'Missing "20 n8n suites" proofs strip lead'),
+        (html, "125 n8n workflows", 'Missing "125 n8n workflows" hero portrait pill'),
+        (html, "Voice AI Agents", 'Missing "Voice AI Agents" hero portrait pill'),
+        (html, "n8n Verified Creator", 'Missing "n8n Verified Creator" hero portrait pill'),
+        (html, "25 n8n suites", 'Missing "25 n8n suites" proofs strip lead'),
         (html, "actor-mailman", "Missing Agent 1: Webhook Mailman"),
         (html, "actor-guard", "Missing Agent 2: Shield Guard"),
         (html, "actor-inspector", "Missing Agent 3: Schema Inspector"),

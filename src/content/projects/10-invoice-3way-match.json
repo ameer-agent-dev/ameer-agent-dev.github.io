@@ -1,9 +1,9 @@
 {
-  "order": 2,
+  "order": 10,
   "projectId": "invoice-3way-match",
   "slug": "n8n-invoice-3way-match-automation",
-  "num": "02",
-  "bentoSpan": "bento-6",
+  "num": "10",
+  "bentoSpan": "bento-4",
   "badge": "7/7 E2E PASSED",
   "title": "Invoice 3-Way Match Automation",
   "category": "Automation",
@@ -24,7 +24,7 @@
   "repoUrl": "https://github.com/ameer-agent-dev/n8n-invoice-3way-match-automation",
   "templateUrl": "",
   "templateLabel": "",
-  "screenshot": "../../assets/screenshots/02-invoice-3way-match.png",
+  "screenshot": "../../assets/screenshots/10-invoice-3way-match.png",
   "screenshotAlt": "Architecture diagram for Invoice 3-Way Match Automation",
   "steps": [
     {

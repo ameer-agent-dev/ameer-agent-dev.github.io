@@ -1,0 +1,51 @@
+{
+  "order": 7,
+  "projectId": "voice-ops-logger",
+  "slug": "voice-ops-logger",
+  "num": "07",
+  "bentoSpan": "bento-5",
+  "badge": "Live Demo · WAL Outbox",
+  "title": "Voice Ops Logger",
+  "category": "Voice AI",
+  "summary": "Turns field voice notes into validated CRM updates, work orders, and expenses backed by an idempotent SQLite WAL outbox with crash recovery.",
+  "problem": "Field techs and reps lose billable expenses and follow-ups on mobile forms, while naive voice-to-webhook scripts double-charge retries or falsely confirm timed-out calls.",
+  "proof": [
+    "Mobile web recorder plus optional Telegram bot normalized via ffmpeg 16kHz WAV with >20MB chunking",
+    "Groq Whisper, whisper.cpp, or zero-key fallback paired with strict Pydantic validation for expenses, work orders, and CRM",
+    "Transactional SQLite WAL outbox with SHA-256 content idempotency preventing duplicate downstream writes",
+    "Read-back verification distinguishing confirmed commits from uncertain timeouts with startup crash recovery"
+  ],
+  "stack": [
+    "FastAPI",
+    "ffmpeg + Whisper",
+    "Pydantic",
+    "SQLite WAL Outbox"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/voice-ops-logger",
+  "templateUrl": "https://ameer-agent-dev.github.io/voice-ops-logger/",
+  "templateLabel": "Try live demo",
+  "screenshot": "../../assets/screenshots/07-voice-ops-logger.png",
+  "screenshotAlt": "Live interactive sandbox for Voice Ops Logger idempotent outbox tool",
+  "steps": [
+    {
+      "code": "01",
+      "node": "Audio Prep",
+      "detail": "Normalizes mobile web or Telegram voice notes to 16kHz WAV with ffmpeg and chunks >20MB files."
+    },
+    {
+      "code": "02",
+      "node": "Extract JSON",
+      "detail": "Transcribes via Whisper or zero-key fallback and validates fields strictly with Pydantic."
+    },
+    {
+      "code": "03",
+      "node": "WAL Outbox",
+      "detail": "Stores valid jobs in SQLite WAL with SHA-256 content hashes to prevent duplicate charges."
+    },
+    {
+      "code": "04",
+      "node": "Verify Commit",
+      "detail": "Dispatches idempotently with read-back verification and automatic crash recovery on startup."
+    }
+  ]
+}

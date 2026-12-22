@@ -1,0 +1,51 @@
+{
+  "order": 2,
+  "projectId": "voice-whatsapp-booking-guard",
+  "slug": "n8n-multilingual-voice-whatsapp-booking-guard",
+  "num": "02",
+  "bentoSpan": "bento-6",
+  "badge": "4 n8n Workflows",
+  "title": "Multilingual Voice & WhatsApp Booking Guard",
+  "category": "Automation",
+  "summary": "Guards Vapi/Retell voice and Meta WhatsApp bookings with Redis 15-minute session state, live PostgreSQL catalog checks, BigInt tax math, and mandatory read-back confirmation.",
+  "problem": "Unguarded voice and WhatsApp bots quote stale prices, double-book slots, or drop context mid-conversation when webhooks retry or callers switch languages.",
+  "proof": [
+    "Accepts Vapi voice and Meta WhatsApp turns behind native Crypto X-Hub-Signature-256 verification",
+    "Redis 15-minute session state paired with live PostgreSQL SKU and slot availability lookups",
+    "Exact JavaScript BigInt tax arithmetic and mandatory turn-2 read-back confirmation before committing",
+    "Automatic warm escalation to a live agent on low confidence or repeated failed turns, plus replayable DLQ"
+  ],
+  "stack": [
+    "n8n",
+    "Vapi + WhatsApp",
+    "PostgreSQL + Redis",
+    "BigInt Math"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/n8n-multilingual-voice-whatsapp-booking-guard",
+  "templateUrl": "",
+  "templateLabel": "",
+  "screenshot": "../../assets/screenshots/02-voice-whatsapp-booking-guard.png",
+  "screenshotAlt": "n8n workflow canvas for Multilingual Voice and WhatsApp Booking Guard",
+  "steps": [
+    {
+      "code": "01",
+      "node": "Signed Ingress",
+      "detail": "Verifies X-Hub-Signature-256 via native Crypto and loads the 15-minute Redis session."
+    },
+    {
+      "code": "02",
+      "node": "Catalog Guard",
+      "detail": "Checks live PostgreSQL SKUs and open slots while calculating exact prices with BigInt math."
+    },
+    {
+      "code": "03",
+      "node": "Read-Back",
+      "detail": "Requires explicit turn-2 read-back confirmation before any booking is committed."
+    },
+    {
+      "code": "04",
+      "node": "Escalation",
+      "detail": "Escalates low-confidence turns to a live agent and parks upstream AI outages in a replayable DLQ."
+    }
+  ]
+}

@@ -22,11 +22,14 @@ test.describe('Ameer Hamza Production Astro Portfolio E2E', () => {
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://ameeragents.pages.dev/');
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://ameeragents.pages.dev/og-card.png');
 
-    // Locked hero copy
+    // Locked hero copy + updated portrait pills
     await expect(page.locator('h1')).toHaveText('I build AI agents and automations your team can actually trust.');
     await expect(page.locator('.hero-sub')).toHaveText(
       'I ship self-hosted n8n workflows, open-source MCP security tools, and tested TypeScript apps you can actually rely on.',
     );
+    const pillTexts = await page.locator('.orbit-pill').allTextContents();
+    expect(pillTexts).toEqual(['125 n8n workflows', 'Voice AI Agents', 'n8n Verified Creator']);
+    expect(pillTexts).not.toContain('7/7 E2E Tested');
 
     // Header hidden at scrollY = 0
     const header = page.locator('#siteHeader');
@@ -72,7 +75,7 @@ test.describe('Ameer Hamza Production Astro Portfolio E2E', () => {
       );
       return imgs.map((i) => ({ src: i.currentSrc || i.src, complete: i.complete, w: i.naturalWidth }));
     });
-    expect(imgResults.length).toBe(11);
+    expect(imgResults.length).toBe(14);
     for (const img of imgResults) {
       expect(img.complete, `Image not complete: ${img.src}`).toBe(true);
       expect(img.w, `Image naturalWidth 0: ${img.src}`).toBeGreaterThan(0);
@@ -116,31 +119,46 @@ test.describe('Ameer Hamza Production Astro Portfolio E2E', () => {
     await page.goto('/', { waitUntil: 'networkidle' });
 
     const visibleCards = () => page.locator('.bento-card:not(.is-hidden)');
-    await expect(visibleCards()).toHaveCount(9);
+    await expect(visibleCards()).toHaveCount(12);
 
+    await page.click('.filter-pill[data-filter="Voice AI"]');
+    await expect(visibleCards()).toHaveCount(3);
     await page.click('.filter-pill[data-filter="OSS Tools"]');
     await expect(visibleCards()).toHaveCount(3);
     await page.click('.filter-pill[data-filter="Automation"]');
-    await expect(visibleCards()).toHaveCount(3);
+    await expect(visibleCards()).toHaveCount(4);
     await page.click('.filter-pill[data-filter="Agent Skills"]');
-    await expect(visibleCards()).toHaveCount(2);
+    await expect(visibleCards()).toHaveCount(1);
     await page.click('.filter-pill[data-filter="AI Apps"]');
     await expect(visibleCards()).toHaveCount(1);
     await page.click('.filter-pill[data-filter="All"]');
-    await expect(visibleCards()).toHaveCount(9);
+    await expect(visibleCards()).toHaveCount(12);
 
-    // Open card 01 (Webhook Retry) & test stepper + links + Escape close
-    await page.click('.bento-card[data-project-id="webhook-retry-dlq"]');
+    // Open card 01 (Voice Candidate Screener) & test stepper + live demo link + Escape close
+    await page.click('.bento-card[data-project-id="voice-candidate-screener"]');
     const drawer = page.locator('#caseDrawer');
     await expect(drawer).toBeVisible();
-    await expect(page.locator('#drawerTitle')).toHaveText('Webhook Retry & Dead-Letter Queue Engine');
-    await expect(page.locator('#stepDetail')).toContainText('01 — HMAC Gate');
+    await expect(page.locator('#drawerTitle')).toHaveText('Voice Candidate Screener');
+    await expect(page.locator('#stepDetail')).toContainText('01 — Audio Intake');
 
     await page.click('#stepNext');
-    await expect(page.locator('#stepDetail')).toContainText('02 — PG Lock Queue');
+    await expect(page.locator('#stepDetail')).toContainText('02 — Silero VAD');
     await page.click('#stepPrev');
-    await expect(page.locator('#stepDetail')).toContainText('01 — HMAC Gate');
+    await expect(page.locator('#stepDetail')).toContainText('01 — Audio Intake');
 
+    const vcsLinks = page.locator('#drawerLinks a');
+    await expect(vcsLinks).toHaveCount(2);
+    await expect(vcsLinks.nth(0)).toHaveAttribute('href', 'https://github.com/ameer-agent-dev/voice-candidate-screener');
+    await expect(vcsLinks.nth(0)).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(vcsLinks.nth(1)).toHaveAttribute('href', 'https://ameer-agent-dev.github.io/voice-candidate-screener/');
+
+    await page.keyboard.press('Escape');
+    await expect(drawer).toBeHidden();
+
+    // Open card 09 (Webhook Retry) & test GitHub + n8n template #24604 links + Escape close
+    await page.click('.bento-card[data-project-id="webhook-retry-dlq"]');
+    await expect(drawer).toBeVisible();
+    await expect(page.locator('#drawerTitle')).toHaveText('Webhook Retry & Dead-Letter Queue Engine');
     const drawerLinks = page.locator('#drawerLinks a');
     await expect(drawerLinks).toHaveCount(2);
     await expect(drawerLinks.nth(0)).toHaveAttribute('href', 'https://github.com/ameer-agent-dev/n8n-webhook-retry-dlq-engine');
@@ -247,8 +265,10 @@ test.describe('Ameer Hamza Production Astro Portfolio E2E', () => {
     expect(llms.headers()['content-type']).toContain('text/plain');
     const llmsText = await llms.text();
     expect(llmsText).toContain('Ameer Hamza (ameer-agent-dev)');
+    expect(llmsText).toContain('25 self-hosted n8n suites totaling 125 workflows');
     expect(llmsText).toContain('https://ameeragents.pages.dev');
-    expect(llmsText).not.toContain('ameer-agent-dev.github.io');
+    expect(llmsText).not.toMatch(/https:\/\/ameer-agent-dev\.github\.io(\/(llms\.txt|og-card\.png|robots\.txt|sitemap-index\.xml)?)?(\s|$)/);
+    expect(llmsText).toContain('https://github.com/ameer-agent-dev/voice-candidate-screener');
     expect(llmsText).toContain('https://github.com/ameer-agent-dev/klem');
     expect(llmsText).not.toContain('25936');
 

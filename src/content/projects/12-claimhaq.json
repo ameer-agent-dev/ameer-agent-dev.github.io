@@ -1,9 +1,9 @@
 {
-  "order": 8,
+  "order": 12,
   "projectId": "claimhaq",
   "slug": "claimhaq",
-  "num": "08",
-  "bentoSpan": "bento-5",
+  "num": "12",
+  "bentoSpan": "bento-4",
   "badge": "$0 Hosting",
   "title": "ClaimHaq",
   "category": "AI Apps",
@@ -23,7 +23,7 @@
   "repoUrl": "https://github.com/ameer-agent-dev/claimhaq",
   "templateUrl": "",
   "templateLabel": "",
-  "screenshot": "../../assets/screenshots/08-claimhaq.png",
+  "screenshot": "../../assets/screenshots/12-claimhaq.png",
   "screenshotAlt": "GitHub repository page for ClaimHaq TypeScript AI agent app",
   "steps": [
     {

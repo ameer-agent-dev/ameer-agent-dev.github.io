@@ -1,9 +1,9 @@
 {
-  "order": 1,
+  "order": 9,
   "projectId": "webhook-retry-dlq",
   "slug": "n8n-webhook-retry-dlq-engine",
-  "num": "01",
-  "bentoSpan": "bento-6",
+  "num": "09",
+  "bentoSpan": "bento-7",
   "badge": "7/7 E2E PASSED",
   "title": "Webhook Retry & Dead-Letter Queue Engine",
   "category": "Automation",
@@ -24,7 +24,7 @@
   "repoUrl": "https://github.com/ameer-agent-dev/n8n-webhook-retry-dlq-engine",
   "templateUrl": "https://n8n.io/workflows/24604",
   "templateLabel": "Live n8n Template #24604",
-  "screenshot": "../../assets/screenshots/01-webhook-retry-dlq.png",
+  "screenshot": "../../assets/screenshots/09-webhook-retry-dlq.png",
   "screenshotAlt": "Architecture diagram for Webhook Retry and Dead-Letter Queue Engine",
   "steps": [
     {

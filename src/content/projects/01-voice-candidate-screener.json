@@ -1,0 +1,51 @@
+{
+  "order": 1,
+  "projectId": "voice-candidate-screener",
+  "slug": "voice-candidate-screener",
+  "num": "01",
+  "bentoSpan": "bento-6",
+  "badge": "Live Demo · Voice AI",
+  "title": "Voice Candidate Screener",
+  "category": "Voice AI",
+  "summary": "Audio-only first-round candidate screener with Silero VAD ONNX silence checks, verbatim quote auditing, and deterministic rubric scoring.",
+  "problem": "High-volume first-round phone screens burn recruiter hours, while black-box AI recruiting tools introduce webcam bias, opaque score math, hallucinated quotes, and silent auto-rejections.",
+  "proof": [
+    "Audio-only browser capture (video: false) with explicit disclosure banner, 90-second cap, and replay before submit",
+    "Silero VAD v6.3 ONNX (2.2 MB CPU-only, zero PyTorch) rejecting blank or silent audio before transcription",
+    "Verbatim quote auditor verifying every cited snippet word-for-word and flagging QUOTE_MISMATCH discrepancies",
+    "Deterministic Python weighted rubric with SQLite CHECK restricting status strictly to INCOMPLETE or REVIEW_READY"
+  ],
+  "stack": [
+    "FastAPI",
+    "Silero VAD ONNX",
+    "SQLite WAL",
+    "Zero-Key Ready"
+  ],
+  "repoUrl": "https://github.com/ameer-agent-dev/voice-candidate-screener",
+  "templateUrl": "https://ameer-agent-dev.github.io/voice-candidate-screener/",
+  "templateLabel": "Try live demo",
+  "screenshot": "../../assets/screenshots/01-voice-candidate-screener.png",
+  "screenshotAlt": "Live interactive sandbox for Voice Candidate Screener audio-only rubric tool",
+  "steps": [
+    {
+      "code": "01",
+      "node": "Audio Intake",
+      "detail": "Captures audio-only responses (90s cap, zero camera) with replay before submission."
+    },
+    {
+      "code": "02",
+      "node": "Silero VAD",
+      "detail": "Runs 2.2 MB Silero VAD v6.3 ONNX on CPU to reject silent clips before STT."
+    },
+    {
+      "code": "03",
+      "node": "Quote Audit",
+      "detail": "Transcribes speech and verifies every cited quote verbatim against the raw transcript."
+    },
+    {
+      "code": "04",
+      "node": "Rubric Score",
+      "detail": "Calculates weighted rubric scores in Python and saves INCOMPLETE or REVIEW_READY in SQLite WAL."
+    }
+  ]
+}

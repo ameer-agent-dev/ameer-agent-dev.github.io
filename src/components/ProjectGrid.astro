@@ -9,10 +9,11 @@ const entries = (await getCollection('projects')).sort((a, b) => a.data.order - 
     <div class="section-head reveal">
       <div>
         <p class="section-label">Selected work</p>
-        <h2>Nine verified builds, ready to inspect</h2>
+        <h2>Twelve verified builds, ready to inspect</h2>
       </div>
       <div class="filter-bar" role="group" aria-label="Filter projects by category">
         <button type="button" class="filter-pill" data-filter="All" aria-pressed="true">All</button>
+        <button type="button" class="filter-pill" data-filter="Voice AI" aria-pressed="false">Voice AI</button>
         <button type="button" class="filter-pill" data-filter="OSS Tools" aria-pressed="false">OSS Tools</button>
         <button type="button" class="filter-pill" data-filter="Automation" aria-pressed="false">Automation</button>
         <button type="button" class="filter-pill" data-filter="Agent Skills" aria-pressed="false">Agent Skills</button>

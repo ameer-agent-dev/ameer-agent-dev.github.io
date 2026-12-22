@@ -6,14 +6,14 @@ const projects = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
-      order: z.number().int().min(1).max(9),
+      order: z.number().int().min(1).max(12),
       projectId: z.string().min(1),
       slug: z.string().min(1),
-      num: z.string().regex(/^0[1-9]$/),
+      num: z.string().regex(/^(0[1-9]|1[0-2])$/),
       bentoSpan: z.enum(['bento-6', 'bento-4', 'bento-7', 'bento-5']),
       badge: z.string().min(1),
       title: z.string().min(1),
-      category: z.enum(['Automation', 'OSS Tools', 'Agent Skills', 'AI Apps']),
+      category: z.enum(['Voice AI', 'Automation', 'OSS Tools', 'Agent Skills', 'AI Apps']),
       summary: z.string().min(1),
       problem: z.string().min(1),
       proof: z.array(z.string().min(1)).min(1),

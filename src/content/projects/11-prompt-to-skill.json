@@ -1,9 +1,9 @@
 {
-  "order": 7,
+  "order": 11,
   "projectId": "prompt-to-skill",
   "slug": "prompt-to-skill",
-  "num": "07",
-  "bentoSpan": "bento-5",
+  "num": "11",
+  "bentoSpan": "bento-4",
   "badge": "CI Validated",
   "title": "Prompt-to-Skill",
   "category": "Agent Skills",
@@ -23,7 +23,7 @@
   "repoUrl": "https://github.com/ameer-agent-dev/prompt-to-skill",
   "templateUrl": "",
   "templateLabel": "",
-  "screenshot": "../../assets/screenshots/07-prompt-to-skill.png",
+  "screenshot": "../../assets/screenshots/11-prompt-to-skill.png",
   "screenshotAlt": "GitHub repository page for prompt-to-skill Open Agent Skill packager",
   "steps": [
     {
